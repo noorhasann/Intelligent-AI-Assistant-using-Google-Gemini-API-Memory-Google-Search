@@ -35,6 +35,16 @@ gemini-chatbot/
 ├── README.md
 ```
 
+## Conversation Memory
+
+The chatbot stores conversation history in `conversation.json`.
+
+To clear the history, either:
+- Use the `/clear` command, or
+- Replace the contents of `conversation.json` with:
+json[]
+
+
 ## Installation
 
 ```bash

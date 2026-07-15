@@ -7,31 +7,6 @@ from router import detect_query_type
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-
-def is_realtime_query(query):
-    keywords = [
-        "today",
-        "latest",
-        "current",
-        "weather",
-        "price",
-        "bitcoin",
-        "stock",
-        "news",
-        "live",
-        "score",
-        "match",
-        "ipl",
-        "gold",
-        "silver",
-        "temperature"
-    ]
-
-    query = query.lower()
-
-    return any(word in query for word in keywords)
-
-
 print("\nGemini Chatbot\n")
 print("Type 'exit' to quit.")
 print("Type 'clear' to clear history.\n")
@@ -40,7 +15,7 @@ while True:
 
     user_input = input("You: ")
 
-    if user_input.lower() == "/clear":
+    if user_input.lower() == "clear":
         clear_memory()
         print("\nConversation cleared.\n")
         continue

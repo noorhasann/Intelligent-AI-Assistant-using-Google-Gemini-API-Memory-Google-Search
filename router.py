@@ -1,4 +1,5 @@
 from google import genai
+from google.genai.errors import ClientError, ServerError
 from config import GEMINI_API_KEY
 
 client = genai.Client(api_key=GEMINI_API_KEY)
@@ -7,38 +8,70 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 def detect_query_type(query):
 
     prompt = f"""
-You are a classifier.
+You are a routing classifier.
 
-Your job is to classify the user's question.
-
-Reply ONLY with one word.
+Reply ONLY with:
 
 NORMAL
+
 or
+
 REALTIME
 
-Use REALTIME if the question needs current or latest information.
+Rules:
+
+Return NORMAL for:
+- General knowledge
+- Programming
+- Mathematics
+- Personal memory questions
+- Questions that can be answered from previous conversation
 
 Examples:
 
 What is Python? -> NORMAL
 
+Who are you? -> NORMAL
+
+My name is Noor. -> NORMAL
+
+What is my name? -> NORMAL
+
+What did I ask earlier? -> NORMAL
+
 Explain Machine Learning -> NORMAL
 
-Current Bitcoin Price -> REALTIME
+Return REALTIME only if the answer depends on information from the internet right now.
 
-Weather in Mumbai -> REALTIME
+Examples:
 
-Today's IPL Score -> REALTIME
+Today's weather in Mumbai -> REALTIME
 
-User Question:
+Current Bitcoin price -> REALTIME
+
+Latest IPL score -> REALTIME
+
+Breaking news -> REALTIME
+
+Question:
 
 {query}
 """
+    try:
+        response = client.models.generate_content(
+            model="gemini-flash-lite-latest",
+            contents=prompt
+        )
 
-    response = client.models.generate_content(
-        model="gemini-flash-lite-latest",
-        contents=prompt
-    )
+        result = response.text.upper()
 
-    return response.text.strip().upper()
+        if "REALTIME" in result:
+            return "REALTIME"
+
+        return "NORMAL"
+
+    except (ServerError, ClientError):
+        return "NORMAL"
+
+    except Exception:
+        return "NORMAL"
