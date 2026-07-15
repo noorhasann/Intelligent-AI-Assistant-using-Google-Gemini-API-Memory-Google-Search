@@ -1,6 +1,6 @@
-# Intelligent AI Assistant using Google Gemini API, Memory & Google Search
+# Intelligent AI Assistant with Persistent Memory & Real-Time Web Search
 
-A Python-based AI chatbot powered by Google Gemini API with conversation memory and real-time web search.
+An AI assistant built using Google Gemini API, featuring persistent conversation memory, intelligent query routing, and real-time web search integration.
 
 ## Features
 
