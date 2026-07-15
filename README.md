@@ -1,4 +1,4 @@
-# Gemini AI Chatbot
+# Intelligent AI Assistant using Google Gemini API, Memory & Google Search
 
 A Python-based AI chatbot powered by Google Gemini API with conversation memory and real-time web search.
 
