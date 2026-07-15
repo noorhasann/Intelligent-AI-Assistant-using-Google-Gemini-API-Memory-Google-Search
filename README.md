@@ -1,0 +1,88 @@
+# Gemini AI Chatbot
+
+A Python-based AI chatbot powered by Google Gemini API with conversation memory and real-time web search.
+
+## Features
+
+- Google Gemini API Integration
+- Conversation Memory
+- Real-Time Google Search
+- Weather Information
+- Bitcoin Price
+- Latest News
+- Error Handling
+- Clear Conversation Command
+
+## Technologies Used
+
+- Python
+- Google Gemini API
+- Serper API
+- JSON
+- dotenv
+
+## Project Structure
+
+```
+gemini-chatbot/
+│
+├── app.py
+├── memory.py
+├── search.py
+├── config.py
+├── conversation.json
+├── requirements.txt
+├── README.md
+```
+
+## Installation
+
+```bash
+git clone <repository-url>
+
+cd gemini-chatbot
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+## Environment Variables
+
+Create a `.env` file:
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+SERPER_API_KEY=YOUR_API_KEY
+```
+
+## Run
+
+```bash
+python app.py
+```
+
+## Sample Commands
+
+```
+What is Python?
+
+Weather in Mumbai today
+
+Current Bitcoin Price
+
+/clear
+```
+
+## Future Improvements
+
+- GUI
+- Voice Assistant
+- Database Memory
+- User Authentication
+
+## Author
+
+Noor Hasan
